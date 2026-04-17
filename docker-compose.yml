@@ -1,0 +1,49 @@
+version: '3.8'
+
+services:
+  gateway:
+    build: ./gateway
+    ports:
+      - "8000:8000"
+    depends_on:
+      - storage_node_1
+      - storage_node_2
+      - storage_node_3
+    environment:
+      # Comma separated list of storage nodes internal docker networking addresses
+      - STORAGE_NODES=http://storage_node_1:8000,http://storage_node_2:8000,http://storage_node_3:8000
+    volumes:
+      - gateway_data:/app/data
+
+  storage_node_1:
+    build: ./storage_node
+    ports:
+      - "8001:8000"
+    environment:
+      - NODE_ID=node_1
+    volumes:
+      - node1_data:/app/data
+
+  storage_node_2:
+    build: ./storage_node
+    ports:
+      - "8002:8000"
+    environment:
+      - NODE_ID=node_2
+    volumes:
+      - node2_data:/app/data
+
+  storage_node_3:
+    build: ./storage_node
+    ports:
+      - "8003:8000"
+    environment:
+      - NODE_ID=node_3
+    volumes:
+      - node3_data:/app/data
+
+volumes:
+  gateway_data:
+  node1_data:
+  node2_data:
+  node3_data:
